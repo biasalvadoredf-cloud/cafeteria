@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Café Aurora — cafeteria retrô, elegante e acolhedora.">
+  <title>Café Aurora | Cafeteria Retrô</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --espresso: #241714;
+      --coffee: #4b2e24;
+      --caramel: #b77742;
+      --cream: #f6efe2;
+      --paper: #fffaf0;
+      --sage: #6d765b;
+      --gold: #c59b5d;
+      --muted: #75665d;
+      --shadow: 0 20px 55px rgba(47, 27, 19, .13);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      background: var(--cream);
+      color: var(--espresso);
+      line-height: 1.6;
+    }
+
+    img { width: 100%; display: block; object-fit: cover; }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    /* NAVBAR */
+    header {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 10;
+      color: #fff;
+    }
+
+    nav {
+      height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: .5px;
+    }
+
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255,255,255,.65);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a { opacity: .9; transition: .25s; }
+    .nav-links a:hover { opacity: 1; color: #f2d09b; }
+
+    .nav-cta {
+      border: 1px solid rgba(255,255,255,.65);
+      padding: 11px 18px;
+      border-radius: 999px;
+    }
+
+    .menu-btn {
+      display: none;
+      background: transparent;
+      color: #fff;
+      border: 0;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 720px;
+      position: relative;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+      color: #fff;
+      background:
+        linear-gradient(90deg, rgba(30,18,14,.88), rgba(30,18,14,.48), rgba(30,18,14,.35)),
+        url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1800&q=85")
+        center/cover;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 75% 35%, transparent 0 12%, rgba(0,0,0,.13) 50%, rgba(0,0,0,.22));
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 650px;
+      padding-top: 55px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #efd09d;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 35px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    h1, h2, h3 {
+      font-family: "Cormorant Garamond", serif;
+      line-height: .98;
+    }
+
+    h1 {
+      font-size: clamp(58px, 8vw, 96px);
+      font-weight: 600;
+      margin-bottom: 25px;
+    }
+
+    .hero p {
+      max-width: 520px;
+      font-size: 17px;
+      color: rgba(255,255,255,.82);
+      margin-bottom: 34px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 13px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 14px 23px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: .25s;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: #d5a565;
+      color: #241714;
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.07); }
+
+    .btn-outline {
+      border-color: rgba(255,255,255,.55);
+      color: #fff;
+    }
+
+    .btn-outline:hover { background: rgba(255,255,255,.1); }
+
+    /* SECTIONS */
+    section { padding: 100px 0; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      align-items: end;
+      margin-bottom: 45px;
+    }
+
+    .section-kicker {
+      color: var(--caramel);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(43px, 5vw, 64px);
+      font-weight: 600;
+    }
+
+    .section-head p {
+      max-width: 390px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* ABOUT */
+    .about {
+      background: var(--paper);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .about-photo {
+      position: relative;
+    }
+
+    .about-photo img {
+      height: 520px;
+      border-radius: 190px 190px 22px 22px;
+    }
+
+    .stamp {
+      position: absolute;
+      bottom: 25px;
+      right: -22px;
+      width: 125px;
+      height: 125px;
+      border: 1px solid var(--gold);
+      background: var(--cream);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--coffee);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 17px;
+      font-weight: 700;
+      transform: rotate(8deg);
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      margin: 22px 0 28px;
+      font-size: 16px;
+    }
+
+    .signature {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 29px;
+      color: var(--coffee);
+      font-style: italic;
+    }
+
+    /* MENU */
+    .menu {
+      background: var(--espresso);
+      color: #fff;
+    }
+
+    .menu .section-kicker { color: #d8ad72; }
+    .menu .section-head p { color: rgba(255,255,255,.62); }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .menu-card {
+      background: #33201b;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: .3s;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 45px rgba(0,0,0,.25);
+    }
+
+    .menu-card img { height: 235px; }
+
+    .menu-info { padding: 22px; }
+
+    .menu-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 25px;
+      font-weight: 700;
+    }
+
+    .price {
+      color: #e1b879;
+      white-space: nowrap;
+    }
+
+    .menu-info p {
+      color: rgba(255,255,255,.6);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    /* EXPERIENCE */
+    .experience {
+      background: #eee4d4;
+    }
+
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature {
+      padding: 35px 28px;
+      border: 1px solid rgba(75,46,36,.13);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.35);
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #dfc39b;
+      font-size: 22px;
+      margin-bottom: 23px;
+    }
+
+    .feature h3 {
+      font-size: 29px;
+      margin-bottom: 9px;
+    }
+
+    .feature p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* GALLERY */
+    .gallery {
+      background: var(--paper);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr .8fr;
+      grid-template-rows: 240px 240px;
+      gap: 14px;
+    }
+
+    .gallery-grid img {
+      height: 100%;
+      border-radius: 18px;
+      transition: .3s;
+    }
+
+    .gallery-grid img:hover { transform: scale(.985); }
+
+    .gallery-grid .large {
+      grid-row: span 2;
+    }
+
+    /* RESERVATION */
+    .reservation {
+      background:
+        linear-gradient(rgba(52,31,24,.9), rgba(52,31,24,.9)),
+        url("https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1600&q=80")
+        center/cover;
+      color: #fff;
+      text-align: center;
+    }
+
+    .reservation-inner {
+      max-width: 720px;
+      margin: auto;
+    }
+
+    .reservation h2 { margin-bottom: 18px; }
+
+    .reservation p {
+      color: rgba(255,255,255,.72);
+      margin-bottom: 30px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #1b110e;
+      color: #fff;
+      padding: 55px 0 25px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 35px;
+      padding-bottom: 40px;
+    }
+
+    footer .logo { margin-bottom: 16px; }
+
+    .footer-about {
+      color: rgba(255,255,255,.55);
+      max-width: 270px;
+      font-size: 13px;
+    }
+
+    footer h4 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #d7b37c;
+      margin-bottom: 15px;
+    }
+
+    footer li {
+      list-style: none;
+      color: rgba(255,255,255,.58);
+      font-size: 13px;
+      margin: 8px 0;
+    }
+
+    .copyright {
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 22px;
+      color: rgba(255,255,255,.38);
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 800px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 20px;
+        right: 20px;
+        background: #2a1915;
+        padding: 22px;
+        border-radius: 18px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 17px;
+      }
+
+      .nav-links.open { display: flex; }
+
+      .nav-cta {
+        text-align: center;
+      }
+
+      .menu-btn { display: block; }
+
+      .hero { min-height: 680px; }
+
+      section { padding: 75px 0; }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+
+      .about-photo img { height: 420px; }
+
+      .stamp { right: 8px; }
+
+      .menu-grid,
+      .experience-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-head p { margin-top: 16px; }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 220px 220px;
+      }
+
+      .gallery-grid .large {
+        grid-row: span 2;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container { width: min(100% - 28px, 1120px); }
+
+      nav { height: 75px; }
+
+      .logo { font-size: 26px; }
+
+      .hero-content { padding-top: 40px; }
+
+      h1 { font-size: 59px; }
+
+      .hero p { font-size: 15px; }
+
+      .buttons .btn { width: 100%; }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(3, 230px);
+      }
+
+      .gallery-grid .large { grid-row: span 1; }
+
+      .footer-grid { grid-template-columns: 1fr; }
+
+      .copyright {
+        display: block;
+      }
+
+      .copyright span {
+        display: block;
+        margin-top: 6px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav class="container">
+      <a href="#" class="logo">
+        <span class="logo-mark">☕</span>
+        Café Aurora
+      </a>
+
+      <button class="menu-btn" aria-label="Abrir menu" onclick="toggleMenu()">☰</button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Nossa história</a>
+        <a href="#menu">Menu</a>
+        <a href="#ambiente">Ambiente</a>
+        <a href="#contato" class="nav-cta">Reservar mesa</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-content">
+        <div class="eyebrow">Café • Afeto • Memórias</div>
+        <h1>Um café para ficar na memória.</h1>
+        <p>
+          Grãos selecionados, receitas artesanais e uma atmosfera inspirada
+          nos cafés clássicos. Entre, desacelere e aproveite o momento.
+        </p>
+        <div class="buttons">
+          <a href="#menu" class="btn btn-primary">Conheça nosso menu</a>
+          <a href="#contato" class="btn btn-outline">Reservar uma mesa</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="sobre">
+      <div class="container about-grid">
+        <div class="about-photo">
+          <img
+            src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=85"
+            alt="Café sendo preparado"
+            loading="lazy">
+          <div class="stamp">EST. 1998<br>☕<br>ARTESANAL</div>
+        </div>
+
+        <div class="about-copy">
+          <div class="section-kicker">Nossa história</div>
+          <h2>Pequenos rituais, grandes momentos.</h2>
+          <p>
+            O Aurora nasceu do desejo de criar um lugar onde o café fosse mais
+            do que uma bebida: fosse uma pausa. Misturamos a elegância dos
+            cafés antigos com o conforto de uma casa acolhedora.
+          </p>
+          <p>
+            Todos os dias, selecionamos nossos grãos e preparamos cada receita
+            com cuidado, do primeiro espresso ao último pedaço de bolo.
+          </p>
+          <div class="signature">Com carinho, equipe Aurora.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Favoritos da casa</div>
+            <h2>Nosso menu</h2>
+          </div>
+          <p>
+            Clássicos preparados com ingredientes selecionados e um toque
+            especial da casa.
+          </p>
+        </div>
+
+        <div class="menu-grid">
+          <article class="menu-card">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=85" alt="Cappuccino cremoso" loading="lazy">
+            <div class="menu-info">
+              <div class="menu-title"><span>Cappuccino Aurora</span><span class="price">R$ 14</span></div>
+              <p>Espresso, leite vaporizado, espuma cremosa e canela.</p>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=900&q=85" alt="Fatia de bolo artesanal" loading="lazy">
+            <div class="menu-info">
+              <div class="menu-title"><span>Bolo da Vovó</span><span class="price">R$ 18</span></div>
+              <p>Bolo amanteigado do dia, servido quentinho.</p>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85" alt="Café espresso" loading="lazy">
+            <div class="menu-info">
+              <div class="menu-title"><span>Espresso Clássico</span><span class="price">R$ 9</span></div>
+              <p>Torra especial, aroma intenso e finalização equilibrada.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience" id="ambiente">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">A experiência</div>
+            <h2>Feito para desacelerar.</h2>
+          </div>
+        </div>
+
+        <div class="experience-grid">
+          <div class="feature">
+            <div class="feature-icon">☕</div>
+            <h3>Café especial</h3>
+            <p>Grãos selecionados e métodos de preparo que valorizam cada detalhe.</p>
+          </div>
+
+          <div class="feature">
+            <div class="feature-icon">✦</div>
+            <h3>Clima retrô</h3>
+            <p>Uma decoração elegante, aconchegante e cheia de personalidade.</p>
+          </div>
+
+          <div class="feature">
+            <div class="feature-icon">♡</div>
+            <h3>Feito com afeto</h3>
+            <p>Receitas artesanais preparadas para transformar uma simples pausa.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Nosso cantinho</div>
+            <h2>Um lugar para chamar de seu.</h2>
+          </div>
+        </div>
+
+        <div class="gallery-grid">
+          <img class="large" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=85" alt="Interior elegante da cafeteria" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=900&q=85" alt="Mesa de cafeteria" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=85" alt="Ambiente acolhedor" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&q=85" alt="Café com decoração retrô" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="reservation" id="contato">
+      <div class="container reservation-inner">
+        <div class="section-kicker">Seu lugar está esperando</div>
+        <h2>Vamos tomar um café?</h2>
+        <p>
+          Reserve sua mesa e venha viver uma pausa especial no Café Aurora.
+        </p>
+        <a class="btn btn-primary" href="https://wa.me/5500000000000" target="_blank" rel="noopener">
+          Reservar pelo WhatsApp
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo"><span class="logo-mark">☕</span>Café Aurora</div>
+          <p class="footer-about">
+            Café especial, doces artesanais e momentos que merecem ser saboreados.
+          </p>
+        </div>
+
+        <div>
+          <h4>Visite</h4>
+          <ul>
+            <li>Rua das Flores, 128</li>
+            <li>Centro • São Paulo</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Horários</h4>
+          <ul>
+            <li>Seg — Sex: 08h — 20h</li>
+            <li>Sáb — Dom: 09h — 21h</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contato</h4>
+          <ul>
+            <li>Instagram: @cafeaurora</li>
+            <li>WhatsApp: (11) 99999-9999</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="copyright">
+        <span>© 2026 Café Aurora. Todos os direitos reservados.</span>
+        <span>Feito para amantes de café.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("open");
+    }
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("open");
+      });
+    });
+  </script>
+
+</body>
+</html>
